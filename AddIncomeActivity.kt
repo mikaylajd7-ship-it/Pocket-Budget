@@ -1,0 +1,7 @@
+package com.example.pocketbudget
+import android.os.Bundle
+import android.widget.*
+import com.example.pocketbudget.data.BudgetData
+import com.example.pocketbudget.data.Transaction
+class AddIncomeActivity:BaseActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setup("Add Income",R.layout.activity_add_income);addForm()}
+ private fun addForm(){root.addView(text("Amount"));val amount=field("0.00",true);root.addView(amount);root.addView(text("Description"));val desc=field("Description");root.addView(desc);root.addView(text("Category"));val cat=Spinner(this);cat.adapter=ArrayAdapter(this,android.R.layout.simple_spinner_dropdown_item,listOf("Paycheck","Other income"));root.addView(cat);root.addView(text("Date"));val date=field(BudgetData.today());root.addView(date);root.addView(text("Notes (optional)"));val note=field("Add a note");root.addView(note);root.addView(button("Save Income",teal){val v=amount.text.toString().toDoubleOrNull();if(v==null||v<=0){error("Enter an amount greater than zero.");return@button};if(desc.text.toString().trim().isEmpty()){error("Enter a description.");return@button};if(date.text.toString().trim().isEmpty()){error("Enter a date.");return@button};BudgetData.save(this,Transaction(System.currentTimeMillis(),"INCOME",v,desc.text.toString().trim(),cat.selectedItem.toString(),date.text.toString().trim(),note.text.toString()));finish()});root.addView(button("Cancel",blue){finish()})}}
