@@ -14,5 +14,3 @@ Pocket Budget is a manual personal budgeting and expense-tracking app. It uses K
 2. Open the `PocketBudget_Kotlin` folder in Android Studio.
 3. Allow Gradle sync, select an Android emulator, and press Run.
 4. Test income/expense entry, history search/filter, budgets, and summary.
-
-The screenshots supplied with the course materials are design/evidence references. Replace them with native emulator and Android Studio captures if the instructor requires live captures. Create and push the GitHub repository separately, then paste its actual URL into the evidence document.
